@@ -1,0 +1,30 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="A Virtual Local Area Network (VLAN) is a logical network within a physical network. The VLAN interface tags packets with the VLAN ID as they pass through the interface, and removes tags of returning packets."><title>Configuring VLAN tagging</title><link rel="stylesheet" type="text/css" href="commonltr.css"><link rel="stylesheet" type="text/css" href="custom.css"></head><body id="configuring-vlan-tagging_configuring-and-managing-networking"><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+   <h1 class="title topictitle1" id="ariaid-title1">Configuring VLAN tagging</h1>
+   
+   <div class="body conbody"><p class="shortdesc">A Virtual Local Area Network (VLAN) is a logical network within a physical network. The VLAN interface tags packets with the VLAN ID as they pass through the interface, and removes tags of returning packets.</p>
+      <p class="p">You create VLAN interfaces on top of another interface, such as Ethernet, bond, or bridge devices. These interfaces are called the <code class="ph codeph">parent interface</code>.</p>
+      <p class="p">Red&nbsp;Hat Enterprise&nbsp;Linux provides administrators different options to configure VLAN devices. For example:</p>
+      <ul class="ul">
+         <li class="li">
+            <p class="p">Use <code class="ph codeph">nmcli</code> to configure VLAN tagging using the command line.</p>
+         </li>
+         <li class="li">
+            <p class="p">Use the RHEL web console to configure VLAN tagging using a web browser.</p>
+         </li>
+         <li class="li">
+            <p class="p">Use <code class="ph codeph">nmtui</code> to configure VLAN tagging in a text-based user interface.</p>
+         </li>
+         <li class="li">
+            <p class="p">Use the <code class="ph codeph">nm-connection-editor</code> application to configure connections in a graphical interface.</p>
+         </li>
+         <li class="li">
+            <p class="p">Use <code class="ph codeph">nmstatectl</code> to configure connections through the Nmstate API.</p>
+         </li>
+         <li class="li">
+            <p class="p">Use RHEL&nbsp;system&nbsp;roles to automate the VLAN configuration on one or multiple hosts.</p>
+         </li>
+      </ul>
+   </div>
+<nav role="navigation" class="related-links"><ul class="ullinks"><li class="link ulchildlink"><strong><a href="configuring-vlan-tagging-by-using-nmcli_configuring-vlan-tagging.html">Configuring VLAN tagging by using nmcli</a></strong><br>You can configure Virtual Local Area Network (VLAN) tagging on the command line using the <code class="ph codeph">nmcli</code> utility.</li><li class="link ulchildlink"><strong><a href="configuring-nested-vlans-using-nmcli-commands_configuring-vlan-tagging.html">Configuring nested VLANs by using nmcli</a></strong><br>802.1ad is a protocol used for Virtual Local Area Network (VLAN) tagging. It is also known as Q-in-Q tagging. You can use this technology to create multiple VLAN tags within a single Ethernet frame.</li><li class="link ulchildlink"><strong><a href="proc_configuring-vlan-tagging-by-using-the-rhel-web-console_configuring-vlan-tagging.html">Configuring VLAN tagging by using the RHEL web console</a></strong><br>You can configure VLAN tagging if you prefer to manage network settings using a web browser-based interface in the RHEL web console.</li><li class="link ulchildlink"><strong><a href="proc_configuring-vlan-tagging-by-using-nmtui_configuring-vlan-tagging.html">Configuring VLAN tagging by using nmtui</a></strong><br>The <code class="ph codeph">nmtui</code> application provides a text-based user interface for NetworkManager. You can use <code class="ph codeph">nmtui</code> to configure VLAN tagging on a host without a graphical interface.</li><li class="link ulchildlink"><strong><a href="configuring-vlan-tagging-by-using-nm-connection-editor_configuring-vlan-tagging.html">Configuring VLAN tagging by using nm-connection-editor</a></strong><br>You can configure Virtual Local Area Network (VLAN) tagging in a graphical interface using the <code class="ph codeph">nm-connection-editor</code> application.</li><li class="link ulchildlink"><strong><a href="proc_configuring-vlan-tagging-by-using-nmstatectl_configuring-vlan-tagging.html">Configuring VLAN tagging by using nmstatectl</a></strong><br>You can use the declarative Nmstate API to configure a Virtual Local Area Network VLAN. Nmstate ensures that the result matches the configuration file or rolls back the changes.</li><li class="link ulchildlink"><strong><a href="configuring-vlan-tagging-by-using-the-network-rhel-system-role_configuring-vlan-tagging.html">Configuring VLAN tagging by using the network RHEL&nbsp;system&nbsp;role</a></strong><br>You can use the <code class="ph codeph">network</code> RHEL system role to configure VLAN tagging and, if a connection profile for the VLAN’s parent device does not exist, the role can create it as well.</li></ul></nav></article></main></body></html>
