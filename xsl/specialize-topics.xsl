@@ -12,6 +12,43 @@
 
   <xsl:strip-space elements="*"/>
 
+  <!--
+    Pass 1 moves each abstract into a short description. Pass 2 specializes the topics.
+    dbdita writes no short descriptions. It keeps the [role="_abstract"] paragraph as the
+    first <p outputclass="_abstract"> in the body, so the abstract would otherwise end up in
+    <context> or <conbody>.
+  -->
+  <xsl:template match="/">
+    <xsl:variable name="pass1">
+      <xsl:apply-templates select="." mode="abstract"/>
+    </xsl:variable>
+    <xsl:apply-templates select="$pass1/dita"/>
+  </xsl:template>
+
+  <xsl:template match="@*|node()" mode="abstract">
+    <xsl:copy>
+      <xsl:apply-templates select="@*|node()" mode="abstract"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <!-- A topic whose body opens with the abstract, and that has no short description yet -->
+  <xsl:template match="topic[not(shortdesc[normalize-space()])]
+                            [body/*[1][self::p][@outputclass = '_abstract']]" mode="abstract">
+    <xsl:copy>
+      <xsl:apply-templates select="@*" mode="abstract"/>
+      <!-- DITA order: title, titlealts, shortdesc, then the rest -->
+      <xsl:apply-templates select="title | titlealts" mode="abstract"/>
+      <shortdesc>
+        <xsl:apply-templates select="body/*[1]/node()" mode="abstract"/>
+      </shortdesc>
+      <xsl:apply-templates select="node() except (title | titlealts | shortdesc)" mode="abstract"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <!-- Drop the abstract paragraph from the body, because it is now the short description -->
+  <xsl:template match="topic[not(shortdesc[normalize-space()])]/body/*[1][self::p][@outputclass = '_abstract']"
+                mode="abstract"/>
+
   <!-- Root: pass through the <dita> wrapper -->
   <xsl:template match="/dita">
     <dita>

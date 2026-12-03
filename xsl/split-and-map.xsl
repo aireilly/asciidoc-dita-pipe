@@ -73,19 +73,18 @@
 
   <!-- Generate nested topicref entries (used in both master and sub-maps) -->
   <xsl:template name="generate-topicref">
-    <topicref>
-      <xsl:choose>
-        <!-- Assemblies with children reference their sub-map; others reference the topic file -->
-        <xsl:when test="@outputclass = 'assembly' and (topic|concept|task|reference)">
-          <xsl:attribute name="href" select="f:map-file(@id)"/>
-          <xsl:attribute name="format">ditamap</xsl:attribute>
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:attribute name="href" select="concat(@id, '.dita')"/>
-        </xsl:otherwise>
-      </xsl:choose>
-      <xsl:call-template name="generate-child-topicrefs"/>
-    </topicref>
+    <xsl:choose>
+      <!-- Assemblies with children reference their sub-map. The sub-map lists the children,
+           so repeating them here is redundant, and DITA-OT ignores them (DOTX068W). -->
+      <xsl:when test="@outputclass = 'assembly' and (topic|concept|task|reference)">
+        <topicref href="{f:map-file(@id)}" format="ditamap"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <topicref href="{@id}.dita">
+          <xsl:call-template name="generate-child-topicrefs"/>
+        </topicref>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
   <!-- Nest the topics of an assembly under its introduction, which has the ID of the assembly -->
